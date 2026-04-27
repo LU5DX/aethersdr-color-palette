@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AetherSDR Color Palette</title>
+
+<style>
+  :root {
+    --bg: #0B1220;
+    --surface: #0F172A;
+    --text: #E5E7EB;
+    --muted: #9CA3AF;
+    --border: #1F2937;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    padding: 40px;
+    transition: 0.3s;
+  }
+
+  h1 {
+    margin-bottom: 10px;
+  }
+
+  .subtitle {
+    color: var(--muted);
+    margin-bottom: 30px;
+  }
+
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    max-width: 900px;
+    background: var(--surface);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  th, td {
+    padding: 14px;
+    text-align: left;
+  }
+
+  th {
+    background: #111827;
+    color: var(--muted);
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  tr {
+    border-bottom: 1px solid var(--border);
+  }
+
+  tr:last-child {
+    border-bottom: none;
+  }
+
+  .color-box {
+    width: 25px;
+    height: 25px;
+    border-radius: 4px;
+    border: 1px solid rgba(255,255,255,0.1);
+    transition: 0.2s;
+  }
+
+  /* Aether glow on hover */
+  tr:hover .color-box {
+    box-shadow: 0 0 10px rgba(34, 211, 238, 0.6);
+  }
+
+  .hex {
+    font-family: monospace;
+    background: #020617;
+    padding: 6px 10px;
+    border-radius: 6px;
+    cursor: text;
+    user-select: all;
+  }
+
+  /* Light mode toggle */
+  #toggle {
+    display: none;
+  }
+
+  .toggle-label {
+    display: inline-block;
+    margin-bottom: 20px;
+    cursor: pointer;
+    color: var(--muted);
+  }
+
+  #toggle:checked ~ body,
+  #toggle:checked ~ * {
+    --bg: #FFFFFF;
+    --surface: #F8FAFC;
+    --text: #1E293B;
+    --muted: #64748B;
+    --border: #E2E8F0;
+  }
+
+</style>
+</head>
+
+<body>
+
+<h1>AetherSDR Color Palette</h1>
+<div class="subtitle">Click any hex value to copy manually • Hover for glow</div>
+
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Usage</th>
+<th>Hex</th>
+<th>Preview</th>
+</tr>
+</thead>
+
+<tbody>
+<tr>
+<td>Primary Cyan</td>
+<td>Links, buttons</td>
+<td><span class="hex">#22D3EE</span></td>
+<td><div class="color-box" style="background:#22D3EE;"></div></td>
+</tr>
+
+<tr>
+<td>Soft Cyan</td>
+<td>Hover highlights</td>
+<td><span class="hex">#67E8F9</span></td>
+<td><div class="color-box" style="background:#67E8F9;"></div></td>
+</tr>
+
+<tr>
+<td>Secondary Blue</td>
+<td>Secondary accents</td>
+<td><span class="hex">#38BDF8</span></td>
+<td><div class="color-box" style="background:#38BDF8;"></div></td>
+</tr>
+
+<tr>
+<td>Deep Navy</td>
+<td>Main background</td>
+<td><span class="hex">#0B1220</span></td>
+<td><div class="color-box" style="background:#0B1220;"></div></td>
+</tr>
+
+<tr>
+<td>Surface</td>
+<td>Panels</td>
+<td><span class="hex">#0F172A</span></td>
+<td><div class="color-box" style="background:#0F172A;"></div></td>
+</tr>
+
+<tr>
+<td>Border</td>
+<td>Dividers</td>
+<td><span class="hex">#1F2937</span></td>
+<td><div class="color-box" style="background:#1F2937;"></div></td>
+</tr>
+
+<tr>
+<td>Text Primary</td>
+<td>Main text</td>
+<td><span class="hex">#E5E7EB</span></td>
+<td><div class="color-box" style="background:#E5E7EB;"></div></td>
+</tr>
+
+<tr>
+<td>Text Secondary</td>
+<td>Secondary text</td>
+<td><span class="hex">#9CA3AF</span></td>
+<td><div class="color-box" style="background:#9CA3AF;"></div></td>
+</tr>
+
+<tr>
+<td>Light Background</td>
+<td>Light mode bg</td>
+<td><span class="hex">#FFFFFF</span></td>
+<td><div class="color-box" style="background:#FFFFFF;"></div></td>
+</tr>
+
+<tr>
+<td>Light Text</td>
+<td>Light mode text</td>
+<td><span class="hex">#1E293B</span></td>
+<td><div class="color-box" style="background:#1E293B;"></div></td>
+</tr>
+
+<tr>
+<td>Light Accent</td>
+<td>Light mode links</td>
+<td><span class="hex">#0284C7</span></td>
+<td><div class="color-box" style="background:#0284C7;"></div></td>
+</tr>
+
+</tbody>
+</table>
+
+</body>
+</html>
