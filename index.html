@@ -12,6 +12,7 @@
     --text: #E5E7EB;
     --muted: #9CA3AF;
     --border: #1F2937;
+    --accent: #22D3EE;
   }
 
   body {
@@ -19,7 +20,6 @@
     background: var(--bg);
     color: var(--text);
     padding: 40px;
-    transition: 0.3s;
   }
 
   h1 {
@@ -69,9 +69,8 @@
     transition: 0.2s;
   }
 
-  /* Aether glow on hover */
   tr:hover .color-box {
-    box-shadow: 0 0 10px rgba(34, 211, 238, 0.6);
+    box-shadow: 0 0 10px var(--accent);
   }
 
   .hex {
@@ -79,29 +78,32 @@
     background: #020617;
     padding: 6px 10px;
     border-radius: 6px;
-    cursor: text;
-    user-select: all;
-  }
-
-  /* Light mode toggle */
-  #toggle {
-    display: none;
-  }
-
-  .toggle-label {
-    display: inline-block;
-    margin-bottom: 20px;
     cursor: pointer;
-    color: var(--muted);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: 0.2s;
   }
 
-  #toggle:checked ~ body,
-  #toggle:checked ~ * {
-    --bg: #FFFFFF;
-    --surface: #F8FAFC;
-    --text: #1E293B;
-    --muted: #64748B;
-    --border: #E2E8F0;
+  .hex:hover {
+    box-shadow: 0 0 6px var(--accent);
+  }
+
+  .copied {
+    font-size: 12px;
+    color: var(--accent);
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+
+  .copied.show {
+    opacity: 1;
+  }
+
+  .notice {
+    margin-top: 20px;
+    font-size: 12px;
+    color: var(--muted);
   }
 
 </style>
@@ -110,7 +112,7 @@
 <body>
 
 <h1>AetherSDR Color Palette</h1>
-<div class="subtitle">Click any hex value to copy manually • Hover for glow</div>
+<div class="subtitle">Click a hex value to copy</div>
 
 <table>
 <thead>
@@ -123,85 +125,119 @@
 </thead>
 
 <tbody>
+
 <tr>
 <td>Primary Cyan</td>
 <td>Links, buttons</td>
-<td><span class="hex">#22D3EE</span></td>
+<td><span class="hex" data-color="#22D3EE">#22D3EE <span class="copied">Copied!</span></span></td>
 <td><div class="color-box" style="background:#22D3EE;"></div></td>
 </tr>
 
 <tr>
 <td>Soft Cyan</td>
 <td>Hover highlights</td>
-<td><span class="hex">#67E8F9</span></td>
+<td><span class="hex" data-color="#67E8F9">#67E8F9 <span class="copied">Copied!</span></span></td>
 <td><div class="color-box" style="background:#67E8F9;"></div></td>
 </tr>
 
 <tr>
 <td>Secondary Blue</td>
 <td>Secondary accents</td>
-<td><span class="hex">#38BDF8</span></td>
+<td><span class="hex" data-color="#38BDF8">#38BDF8 <span class="copied">Copied!</span></span></td>
 <td><div class="color-box" style="background:#38BDF8;"></div></td>
 </tr>
 
 <tr>
 <td>Deep Navy</td>
 <td>Main background</td>
-<td><span class="hex">#0B1220</span></td>
+<td><span class="hex" data-color="#0B1220">#0B1220 <span class="copied">Copied!</span></span></td>
 <td><div class="color-box" style="background:#0B1220;"></div></td>
 </tr>
 
 <tr>
 <td>Surface</td>
 <td>Panels</td>
-<td><span class="hex">#0F172A</span></td>
+<td><span class="hex" data-color="#0F172A">#0F172A <span class="copied">Copied!</span></span></td>
 <td><div class="color-box" style="background:#0F172A;"></div></td>
 </tr>
 
 <tr>
 <td>Border</td>
 <td>Dividers</td>
-<td><span class="hex">#1F2937</span></td>
+<td><span class="hex" data-color="#1F2937">#1F2937 <span class="copied">Copied!</span></span></td>
 <td><div class="color-box" style="background:#1F2937;"></div></td>
 </tr>
 
 <tr>
 <td>Text Primary</td>
 <td>Main text</td>
-<td><span class="hex">#E5E7EB</span></td>
+<td><span class="hex" data-color="#E5E7EB">#E5E7EB <span class="copied">Copied!</span></span></td>
 <td><div class="color-box" style="background:#E5E7EB;"></div></td>
 </tr>
 
 <tr>
 <td>Text Secondary</td>
 <td>Secondary text</td>
-<td><span class="hex">#9CA3AF</span></td>
+<td><span class="hex" data-color="#9CA3AF">#9CA3AF <span class="copied">Copied!</span></span></td>
 <td><div class="color-box" style="background:#9CA3AF;"></div></td>
 </tr>
 
 <tr>
 <td>Light Background</td>
 <td>Light mode bg</td>
-<td><span class="hex">#FFFFFF</span></td>
+<td><span class="hex" data-color="#FFFFFF">#FFFFFF <span class="copied">Copied!</span></span></td>
 <td><div class="color-box" style="background:#FFFFFF;"></div></td>
 </tr>
 
 <tr>
 <td>Light Text</td>
 <td>Light mode text</td>
-<td><span class="hex">#1E293B</span></td>
+<td><span class="hex" data-color="#1E293B">#1E293B <span class="copied">Copied!</span></span></td>
 <td><div class="color-box" style="background:#1E293B;"></div></td>
 </tr>
 
 <tr>
 <td>Light Accent</td>
 <td>Light mode links</td>
-<td><span class="hex">#0284C7</span></td>
+<td><span class="hex" data-color="#0284C7">#0284C7 <span class="copied">Copied!</span></span></td>
 <td><div class="color-box" style="background:#0284C7;"></div></td>
 </tr>
 
 </tbody>
 </table>
+
+<div class="notice">
+Clipboard requires HTTPS or localhost to work properly.
+</div>
+
+<script>
+async function copyText(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+  } catch (err) {
+    const textarea = document.createElement("textarea");
+    textarea.value = text;
+    document.body.appendChild(textarea);
+    textarea.select();
+    document.execCommand("copy");
+    document.body.removeChild(textarea);
+  }
+}
+
+document.querySelectorAll('.hex').forEach(el => {
+  el.addEventListener('click', async () => {
+    const color = el.getAttribute('data-color');
+    await copyText(color);
+
+    const badge = el.querySelector('.copied');
+    badge.classList.add('show');
+
+    setTimeout(() => {
+      badge.classList.remove('show');
+    }, 1200);
+  });
+});
+</script>
 
 </body>
 </html>
